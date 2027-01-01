@@ -1,0 +1,8 @@
+id_regra;dimensao;campo;descricao;severidade
+R01;Completude;cnpj_cliente;CNPJ do cliente preenchido;Alta
+R02;Validade;ramo;Ramo pertence ao domínio oficial;Média
+R03;Consistência;fim_vigencia;Fim de vigência posterior ao início;Alta
+R04;Validade;premio_liquido;Prêmio líquido maior que zero;Alta
+R05;Validade;perc_comissao;Comissão entre 0% e 30%;Média
+R06;Validade;uf;UF pertence à lista oficial;Baixa
+R07;Unicidade;id_apolice;Apólice não duplicada;Alta

@@ -1,0 +1,6 @@
+// Variáveis de medida, criadas no script para versionar junto com o app.
+// Problema: o script expande $(...) na hora da carga, o que estragaria
+// as expressões $(=Max(Ano)). Solução: escrever @( e trocar por $( com Replace.
+LET vPremioYTD    = Replace('Sum({<Ano={@(=Max(Ano))}, [Data Alteração]={"<=@(=Max([Data Alteração]))"}, Mês=>} Prêmio)', '@(', '$(');
+LET vPremioYTD_AA = Replace('Sum({<Ano={@(=Max(Ano)-1)}, [Data Alteração]={">=@(=YearStart(AddYears(Max([Data Alteração]),-1)))<=@(=AddYears(Max([Data Alteração]),-1))"}, Mês=>} Prêmio)', '@(', '$(');
+SET vTaxaEmissao  = Sum([Flag Emitida]) / Count(DISTINCT Proposta);

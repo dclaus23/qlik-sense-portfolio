@@ -1,0 +1,35 @@
+# Portfólio Qlik Sense | BI
+
+Olá, sou o **David**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega.
+
+Este repositório reúne projetos demonstrativos que mostram como eu trabalho. Os padrões vêm do meu dia a dia, mas **todo o código foi reescrito e todos os dados são fictícios**. Não há código, regra de negócio nem dado de nenhum cliente ou empregador.
+
+## Projetos
+
+| # | Projeto | O que mostra | Técnicas |
+|---|---------|--------------|----------|
+| 01 | [Data Quality em Qlik Sense](01-data-quality/) | Motor de regras que mede a qualidade de uma base de apólices e aponta cada registro com problema | Regras parametrizadas, `Mapping`, flags por regra, tabela fato de ocorrências, KPIs de qualidade |
+| 02 | [Arquitetura de QVDs com carga incremental](02-arquitetura-qvd-incremental/) | Camadas extração, transformação e apresentação, com carga incremental por data de alteração | QVD em camadas, insert/update/delete incremental, `Exists()`, variáveis de controle |
+| 03 | [Set Analysis: receitas prontas](03-set-analysis/) | Expressões que mais aparecem em painéis de negócio | YTD, comparação de períodos, ignorar seleções, `P()`/`E()`, master items |
+| 04 | [Section Access](04-section-access/) | Segurança por linha para que cada regional veja só os próprios dados | `Section Access`, redução de dados, `OMIT` |
+
+## Como eu trabalho
+
+1. **Entendo o problema.** Reúno a pergunta de negócio, as fontes e os critérios de aceite.
+2. **Implemento.** Script de carga em camadas, modelo associativo limpo (sem chaves sintéticas nem referências circulares) e painel.
+3. **Testo.** Confiro totais contra a fonte, casos de borda e performance de recarga.
+4. **Documento.** Cada projeto tem dicionário de dados, regras e passo a passo para rodar. O modelo está em [docs/modelo-documentacao.md](docs/modelo-documentacao.md).
+
+## Como rodar os exemplos
+
+Cada pasta tem um `script.qvs` e os dados fictícios em `dados/`. No Qlik Sense (Desktop, Enterprise ou Cloud):
+
+1. Crie um app novo.
+2. Crie uma conexão de pasta chamada `Portfolio` apontando para a pasta do projeto.
+3. Cole o conteúdo de `script.qvs` no editor de carga e recarregue.
+
+## Contato
+
+- LinkedIn: [adicionar link]
+- E-mail: [adicionar e-mail profissional]
+- Disponível para projetos PJ de desenvolvimento, sustentação e migração em Qlik Sense.

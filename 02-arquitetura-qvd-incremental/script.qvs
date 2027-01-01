@@ -1,0 +1,100 @@
+///$tab Main
+// =============================================================================
+// 02 - Arquitetura de QVDs em camadas com carga incremental
+//   Camada 1 (extração)      : espelho da fonte, carga incremental
+//   Camada 2 (transformação) : regras de negócio e tipos
+//   Camada 3 (apresentação)  : o que o app final lê
+// Dados fictícios. Os CSVs simulam a fonte; em produção seria um SQL SELECT.
+// =============================================================================
+SET DecimalSep='.';
+LET vDados = 'lib://Portfolio/dados/';
+LET vQVD   = 'lib://Portfolio/qvd/';
+
+// Simulação: 0 = primeira carga (arquivo inicial), 1 = carga incremental (delta)
+LET vModoIncremental = If(IsNull(FileSize('$(vQVD)E_Propostas.qvd')), 0, 1);
+
+///$tab 1-Extracao
+IF $(vModoIncremental) = 0 THEN
+
+    TRACE [EXT] Primeira carga completa.;
+    E_Propostas:
+    LOAD id_proposta, Timestamp#(data_alteracao,'YYYY-MM-DD hh:mm:ss') AS data_alteracao,
+         corretor, ramo, status, valor_premio
+    FROM [$(vDados)propostas_carga_inicial.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+ELSE
+
+    // 1. Última data já gravada no QVD
+    Ultima:
+    LOAD Max(data_alteracao) AS max_dt
+    FROM [$(vQVD)E_Propostas.qvd] (qvd);
+    LET vUltimaCarga = Timestamp(Peek('max_dt', 0, 'Ultima'), 'YYYY-MM-DD hh:mm:ss');
+    DROP TABLE Ultima;
+    TRACE [EXT] Incremental desde $(vUltimaCarga).;
+
+    // 2. Novos e alterados (em produção: WHERE data_alteracao > '$(vUltimaCarga)' no SQL)
+    E_Propostas:
+    LOAD id_proposta, Timestamp#(data_alteracao,'YYYY-MM-DD hh:mm:ss') AS data_alteracao,
+         corretor, ramo, status, valor_premio
+    FROM [$(vDados)propostas_delta.csv] (txt, utf8, embedded labels, delimiter is ';')
+    WHERE Timestamp#(data_alteracao,'YYYY-MM-DD hh:mm:ss') > Timestamp#('$(vUltimaCarga)','YYYY-MM-DD hh:mm:ss');
+
+    // 3. Histórico, exceto o que acabou de ser atualizado (update)
+    Concatenate (E_Propostas)
+    LOAD * FROM [$(vQVD)E_Propostas.qvd] (qvd)
+    WHERE NOT Exists(id_proposta);
+
+    // 4. Exclusões físicas na fonte (delete)
+    Excluidas:
+    LOAD id_proposta AS id_excluida
+    FROM [$(vDados)propostas_excluidas.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+    Inner Join (E_Propostas)
+    LOAD id_proposta RESIDENT E_Propostas
+    WHERE NOT Exists(id_excluida, id_proposta);
+    DROP TABLE Excluidas;
+
+END IF
+
+STORE E_Propostas INTO [$(vQVD)E_Propostas.qvd] (qvd);
+LET vLinhasExt = NoOfRows('E_Propostas');
+TRACE [EXT] E_Propostas: $(vLinhasExt) linhas.;
+DROP TABLE E_Propostas;
+
+///$tab 2-Transformacao
+T_Propostas:
+LOAD
+    id_proposta                           AS [Proposta],
+    Date(Floor(data_alteracao))           AS [Data Alteração],
+    corretor                              AS [Corretor],
+    ramo                                  AS [Ramo],
+    status                                AS [Status],
+    valor_premio                          AS [Prêmio],
+    If(status = 'Emitida', 1, 0)          AS [Flag Emitida],
+    If(status = 'Cancelada', 1, 0)        AS [Flag Cancelada]
+FROM [$(vQVD)E_Propostas.qvd] (qvd);
+
+STORE T_Propostas INTO [$(vQVD)T_Propostas.qvd] (qvd);
+DROP TABLE T_Propostas;
+
+///$tab 3-Apresentacao
+Propostas:
+LOAD * FROM [$(vQVD)T_Propostas.qvd] (qvd);
+
+// Calendário mestre gerado a partir das datas reais do fato
+Datas:
+LOAD Min([Data Alteração]) AS dmin, Max([Data Alteração]) AS dmax RESIDENT Propostas;
+LET vMin = Num(Peek('dmin', 0, 'Datas'));
+LET vMax = Num(Peek('dmax', 0, 'Datas'));
+DROP TABLE Datas;
+
+Calendario:
+LOAD
+    Date(d)                        AS [Data Alteração],
+    Year(d)                        AS [Ano],
+    Month(d)                       AS [Mês],
+    Date(MonthStart(d), 'MMM/YY')  AS [Ano-Mês],
+    Week(d)                        AS [Semana];
+LOAD $(vMin) + IterNo() - 1 AS d
+AUTOGENERATE 1
+WHILE $(vMin) + IterNo() - 1 <= $(vMax);

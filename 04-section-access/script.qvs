@@ -1,0 +1,33 @@
+///$tab Section Access
+// =============================================================================
+// 04 - Section Access: cada regional vê só os próprios dados.
+// Usuários fictícios. Em produção a tabela vem de um QVD ou de um grupo do AD.
+// =============================================================================
+Section Access;
+Acesso:
+LOAD * INLINE [
+ACCESS, USERID, REGIONAL, OMIT
+ADMIN, INTERNAL\SA_SCHEDULER, *, 
+ADMIN, EMPRESA\DIRETORIA, *, 
+USER, EMPRESA\GERENTE.SUDESTE, SUDESTE, 
+USER, EMPRESA\GERENTE.SUL, SUL, MARGEM
+USER, EMPRESA\GERENTE.NORDESTE, NORDESTE, MARGEM
+];
+// - INTERNAL\SA_SCHEDULER precisa estar na lista para as recargas agendadas.
+// - '*' significa todos os valores que existem na coluna REGIONAL desta tabela,
+//   por isso a tabela lista todas as regionais pelo menos uma vez.
+// - OMIT esconde o campo MARGEM para os gerentes de Sul e Nordeste.
+
+Section Application;
+
+///$tab Dados
+SET DecimalSep='.';
+Vendas:
+LOAD
+    Upper(regional)                      AS REGIONAL,   // mesmo nome e caixa alta do Section Access
+    regional                             AS Regional,
+    uf                                   AS UF,
+    Date#(mes, 'YYYY-MM')                AS Mês,
+    valor_premio                         AS Prêmio,
+    margem                               AS MARGEM
+FROM [lib://Portfolio/dados/vendas_regionais.csv] (txt, utf8, embedded labels, delimiter is ';');

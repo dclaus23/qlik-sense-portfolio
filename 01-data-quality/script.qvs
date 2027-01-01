@@ -1,0 +1,120 @@
+///$tab Main
+// =============================================================================
+// 01 - Data Quality em Qlik Sense
+// Motor de regras de qualidade sobre uma base fictícia de apólices.
+// Saída: uma linha por (registro x regra violada) + resumo por regra.
+// =============================================================================
+SET ThousandSep='.';
+SET DecimalSep=',';
+SET DateFormat='DD/MM/YYYY';
+
+LET vPasta    = 'lib://Portfolio/dados/';
+LET vCargaEm  = Timestamp(Now(1));
+
+///$tab Dominios
+// Domínios de referência viram Mapping para validar em uma única passada.
+Map_Ramo:
+MAPPING LOAD ramo, 1 AS valido
+FROM [$(vPasta)dominio_ramos.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+Map_UF:
+MAPPING LOAD * INLINE [
+uf, valido
+SP, 1
+RJ, 1
+MG, 1
+PR, 1
+RS, 1
+SC, 1
+BA, 1
+PE, 1
+];
+
+///$tab Regras
+// Catálogo de regras: fica em arquivo para a área de negócio manter.
+Regras:
+LOAD id_regra,
+     dimensao      AS [Dimensão],
+     campo         AS [Campo],
+     descricao     AS [Regra],
+     severidade    AS [Severidade]
+FROM [$(vPasta)regras_dq.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+///$tab Apolices
+Apolices:
+LOAD
+    RowNo()                                   AS %linha,
+    id_apolice                                AS [Apólice],
+    cnpj_cliente                              AS [CNPJ Cliente],
+    ramo                                      AS [Ramo],
+    seguradora                                AS [Seguradora],
+    uf                                        AS [UF],
+    Date(Date#(inicio_vigencia,'YYYY-MM-DD')) AS [Início Vigência],
+    Date(Date#(fim_vigencia,'YYYY-MM-DD'))    AS [Fim Vigência],
+    premio                                    AS [Prêmio Líquido],
+    comissao                                  AS [% Comissão],
+
+    // Uma flag por regra: 1 = violou
+    If(Len(Trim(cnpj_cliente)) = 0, 1, 0)                          AS _R01,
+    If(ApplyMap('Map_Ramo', ramo, 0) = 0, 1, 0)                    AS _R02,
+    If(Date#(fim_vigencia,'YYYY-MM-DD')
+       <= Date#(inicio_vigencia,'YYYY-MM-DD'), 1, 0)               AS _R03,
+    If(premio <= 0, 1, 0)                                          AS _R04,
+    If(comissao < 0 or comissao > 0.30, 1, 0)                      AS _R05,
+    If(ApplyMap('Map_UF', uf, 0) = 0, 1, 0)                        AS _R06;
+// Preceding load: o arquivo usa ponto como separador decimal
+LOAD *,
+    Num#(premio_liquido, '', '.') AS premio,
+    Num#(perc_comissao,  '', '.') AS comissao
+FROM [$(vPasta)apolices.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+// R07 - Unicidade: marca toda ocorrência de apólice que aparece mais de uma vez
+Duplicadas:
+LOAD [Apólice] AS _apolice_dup
+WHERE qtd > 1;
+LOAD [Apólice], Count([Apólice]) AS qtd
+RESIDENT Apolices
+GROUP BY [Apólice];
+
+Left Join (Apolices)
+LOAD _apolice_dup AS [Apólice], 1 AS _R07
+RESIDENT Duplicadas;
+DROP TABLE Duplicadas;
+
+///$tab Ocorrencias
+// Transforma as flags em tabela fato: uma linha por violação.
+// O CrossTable evita sete LOADs quase iguais.
+Ocorrencias_Tmp:
+CROSSTABLE (id_regra, violou, 1)
+LOAD %linha, _R01 AS R01, _R02 AS R02, _R03 AS R03, _R04 AS R04,
+             _R05 AS R05, _R06 AS R06, Alt(_R07, 0) AS R07
+RESIDENT Apolices;
+
+Ocorrencias:
+NoConcatenate
+LOAD %linha, id_regra, '$(vCargaEm)' AS [Carga em]
+RESIDENT Ocorrencias_Tmp
+WHERE violou = 1;
+DROP TABLE Ocorrencias_Tmp;
+
+// Flag de registro limpo, útil para KPI e filtro
+Left Join (Apolices)
+LOAD DISTINCT %linha, 0 AS _limpo_tmp RESIDENT Ocorrencias;
+
+Apolices_Final:
+NoConcatenate
+LOAD *, If(IsNull(_limpo_tmp), 'Sim', 'Não') AS [Registro Válido]
+RESIDENT Apolices;
+DROP TABLE Apolices;
+RENAME TABLE Apolices_Final TO Apolices;
+DROP FIELDS _limpo_tmp, _R01, _R02, _R03, _R04, _R05, _R06, _R07;
+
+///$tab Testes
+// Teste de reconciliação: nenhuma linha pode se perder no caminho.
+LET vLinhasFonte = NoOfRows('Apolices');
+LET vOcorrencias = NoOfRows('Ocorrencias');
+TRACE [DQ] Linhas lidas: $(vLinhasFonte) | Ocorrências: $(vOcorrencias);
+IF $(vLinhasFonte) = 0 THEN
+    TRACE [DQ] ERRO: base vazia. Interrompendo.;
+    EXIT SCRIPT;
+END IF

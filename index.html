@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Clauss · Business Intelligence e Qlik</title>
-<meta name="description" content="David Clauss, Desenvolvedor de BI Sênior especialista em Qlik. Painéis para decisão, dados confiáveis, cargas eficientes e governança do ambiente analítico.">
-<meta property="og:title" content="David Clauss · Business Intelligence e Qlik">
-<meta property="og:description" content="Dados confiáveis para decidir com segurança. Painéis, qualidade de dados, performance e governança em Qlik.">
+<title>David Clauss · Especialista em Business Intelligence</title>
+<meta name="description" content="David Clauss, especialista em Business Intelligence com Qlik e Power BI. Painéis para decisão, dados confiáveis, cargas eficientes e governança do ambiente analítico.">
+<meta property="og:title" content="David Clauss · Especialista em Business Intelligence">
+<meta property="og:description" content="Dados confiáveis para decidir com segurança. Painéis, qualidade de dados, performance e governança em Qlik e Power BI.">
 <meta property="og:type" content="website">
 <style>
 :root{
@@ -116,6 +116,48 @@ section.tint{background:var(--surface);border-top:1px solid var(--line);border-b
 .contact .eyebrow{color:#5fd1bb}
 .contact .btn{background:#fff;color:var(--navy);justify-self:end}
 @media (max-width:860px){.contact .btn{justify-self:start}}
+
+/* projetos */
+.proj{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;padding:48px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj.rev{grid-template-columns:1.1fr .9fr}
+.proj.rev .txt{order:2}
+@media (max-width:900px){.proj,.proj.rev{grid-template-columns:1fr;gap:24px}.proj.rev .txt{order:0}}
+.proj .tool{display:inline-block;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--ink-2);margin-bottom:12px;background:var(--surface)}
+.proj h3{font-size:26px;letter-spacing:-.015em;margin:0 0 14px;line-height:1.2}
+.proj dl{margin:0;display:grid;gap:12px}
+.proj dt{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.proj dd{margin:2px 0 0;color:var(--ink-2)}
+.screen{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 50px -28px rgba(14,23,38,.35);overflow:hidden}
+.screen .bar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#f4f5f7}
+.screen .bar i{width:10px;height:10px;border-radius:50%;background:#d5d9e0;display:inline-block}
+.screen .bar span{margin-left:10px;font-size:12.5px;color:var(--ink-3)}
+.screen .body{padding:18px}
+.screen .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.screen .kp.four{grid-template-columns:repeat(4,1fr)}
+.screen .kp.four b{font-size:16px;white-space:nowrap}
+@media (max-width:520px){.screen .kp.four{grid-template-columns:repeat(2,1fr)}}
+.screen .kp div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.screen .kp b{display:block;font-size:21px;letter-spacing:-.01em;line-height:1.15}
+.screen .kp span{font-size:11.5px;color:var(--ink-3)}
+.screen .vt{font-size:12.5px;font-weight:600;margin:0 0 6px}
+.screen svg{width:100%;height:auto;display:block}
+.screen svg text{font-family:inherit;font-size:11px;fill:var(--ink-3)}
+.screen svg .lb{fill:var(--ink);font-size:11px}
+.screen .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.screen .g2{grid-template-columns:1fr}}
+.pbi .bar{background:#f3f2f1}
+.pbi .bar span::before{content:"";display:inline-block;width:9px;height:9px;background:#f2c811;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.qlk .bar span::before{content:"";display:inline-block;width:9px;height:9px;background:#009845;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.illus{font-size:12px;color:var(--ink-3);margin:10px 2px 0}
+.brandkpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.brandkpi div{border-radius:10px;padding:14px;color:#fff;background:linear-gradient(135deg,#5b2a86,#8e44ad)}
+.brandkpi div:nth-child(2){background:linear-gradient(135deg,#8e44ad,#b05fcf)}
+.brandkpi div:nth-child(3){background:#fff;color:#5b2a86;border:2px solid #8e44ad}
+.brandkpi b{display:block;font-size:22px}
+.brandkpi span{font-size:11.5px;opacity:.9}
+.brandhead{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;color:#5b2a86;letter-spacing:.04em}
+.brandhead i{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#5b2a86,#b05fcf);display:inline-block}
 footer{padding:36px 0 48px;color:var(--ink-3);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </style>
@@ -127,6 +169,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <ul>
     <li><a href="#como-ajudo">Como ajudo</a></li>
     <li><a href="#desafios">Desafios que resolvo</a></li>
+    <li><a href="#projetos">Projetos</a></li>
     <li><a href="#abordagem">Abordagem</a></li>
     <li><a href="#experiencia">Experiência</a></li>
   </ul>
@@ -135,7 +178,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <header class="hero"><div class="wrap grid">
   <div>
-    <span class="eyebrow">Desenvolvedor de BI Sênior · Especialista em Qlik</span>
+    <span class="eyebrow">Especialista em Business Intelligence · Qlik e Power BI</span>
     <h1>Dados confiáveis para <em>decidir com segurança</em>.</h1>
     <p class="lead">Estruturo, desenvolvo e sustento soluções analíticas que levam a informação certa a quem decide, com dados em que a empresa pode confiar e um ambiente preparado para crescer.</p>
     <div class="cta">
@@ -143,7 +186,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <a class="btn line" href="#como-ajudo">Como posso ajudar</a>
     </div>
     <div class="creds">
-      <div><b>Desde 2017</b><span>com QlikView e Qlik Sense</span></div>
+      <div><b>Desde 2017</b><span>em Business Intelligence</span></div>
       <div><b>Mercado de seguros</b><span>produção, sinistros e cadastro</span></div>
       <div><b>Da carga à governança</b><span>desenvolvimento e administração</span></div>
     </div>
@@ -157,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <g class="node"><rect x="240" y="0" width="200" height="58" rx="10"/><text class="t" x="256" y="25">Carga em camadas</text><text class="s" x="256" y="43">extração, tratamento, incremental</text></g>
       <g class="node hl"><rect x="240" y="100" width="200" height="58" rx="10"/><text class="t" x="256" y="125">Qualidade de dados</text><text class="s" x="256" y="143">regras, validação, reconciliação</text></g>
       <g class="node"><rect x="0" y="100" width="200" height="58" rx="10"/><text class="t" x="16" y="125">Modelo de dados</text><text class="s" x="16" y="143">associativo, sem ambiguidade</text></g>
-      <g class="node"><rect x="0" y="200" width="200" height="58" rx="10"/><text class="t" x="16" y="225">Painéis e relatórios</text><text class="s" x="16" y="243">Qlik Sense e NPrinting</text></g>
+      <g class="node"><rect x="0" y="200" width="200" height="58" rx="10"/><text class="t" x="16" y="225">Painéis e relatórios</text><text class="s" x="16" y="243">Qlik Sense, Power BI, NPrinting</text></g>
       <g class="node hl"><rect x="240" y="200" width="200" height="58" rx="10"/><text class="t" x="256" y="225">Decisão</text><text class="s" x="256" y="243">diretoria, gestão e operação</text></g>
       <path class="edge" d="M200,29 H236" marker-end="url(#ar)"/>
       <path class="edge" d="M340,58 V96" marker-end="url(#ar)"/>
@@ -182,7 +225,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       <span class="num">01</span>
       <h3>Informação para decidir</h3>
       <p>Painéis executivos e operacionais que partem da pergunta de negócio, e não da tabela disponível.</p>
-      <ul><li>Indicadores definidos junto com as áreas</li><li>Tendência, comparação e detalhe no mesmo lugar</li><li>Relatórios automáticos distribuídos por NPrinting</li></ul>
+      <ul><li>Indicadores definidos junto com as áreas</li><li>Tendência, comparação e detalhe no mesmo lugar</li><li>Extensões e temas com a identidade visual da empresa</li><li>Relatórios automáticos distribuídos por NPrinting</li></ul>
     </div>
     <div class="pillar">
       <span class="num">02</span>
@@ -208,18 +251,107 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <section id="desafios" class="tint"><div class="wrap">
   <div class="head">
     <div><span class="eyebrow">Desafios que resolvo</span><h2>Situações em que faço a diferença</h2></div>
-    <p>Problemas comuns em empresas que já usam BI e querem tirar mais dele.</p>
+    <p>Problemas comuns em empresas que já usam BI e querem tirar mais dele, qualquer que seja a ferramenta.</p>
   </div>
   <div class="challenges">
     <div class="ch"><div class="q"><small>Confiança</small>"Cada relatório mostra um número diferente."</div><div class="a">Centralizo as regras de negócio em um modelo único, <b>valido os dados na entrada</b> e concilio os totais com a origem. A discussão deixa de ser "qual número está certo" e passa a ser "o que fazer com ele".</div></div>
     <div class="ch"><div class="q"><small>Tempo</small>"Os painéis ainda não atualizaram quando o dia começa."</div><div class="a">Reorganizo as cargas em camadas, passo a atualizar <b>só o que mudou</b> e ataco primeiro as cargas mais pesadas, que são as que seguram todo o resto.</div></div>
     <div class="ch"><div class="q"><small>Escala</small>"O ambiente cresceu e ninguém sabe mais o que existe."</div><div class="a">Dou visibilidade sobre aplicações, cargas, usuários e licenças, com <b>regras claras de uso</b>, para que o crescimento do time e das aplicações não vire desordem.</div></div>
     <div class="ch"><div class="q"><small>Custo</small>"Pagamos licenças que não são usadas."</div><div class="a">Acompanho o consumo real, identifico <b>licenças ociosas e aplicações abandonadas</b> e apoio a decisão de liberar, redistribuir ou suspender.</div></div>
+    <div class="ch"><div class="q"><small>Migração</small>"Queremos trocar de ferramenta sem perder o que já funciona."</div><div class="a">Conheço <b>Qlik e Power BI</b> por dentro. Traduzo modelos, regras e expressões de uma plataforma para a outra, valido os números lado a lado e documento as diferenças antes da virada.</div></div>
     <div class="ch"><div class="q"><small>Continuidade</small>"Só uma pessoa sabe como aquele painel funciona."</div><div class="a">Cada entrega sai <b>testada e documentada</b>, com fontes, regras, segurança e histórico de mudanças, para que o time consiga manter e evoluir sem depender de ninguém.</div></div>
   </div>
 </div></section>
 
-<section id="abordagem"><div class="wrap">
+<section id="projetos"><div class="wrap">
+  <div class="head">
+    <div><span class="eyebrow">Projetos</span><h2>Projetos entregues</h2></div>
+    <p>Alguns exemplos do que já construí. As telas são ilustrativas, com dados fictícios, para preservar as informações das empresas.</p>
+  </div>
+
+  <div class="proj">
+    <div class="txt">
+      <span class="tool">Qlik Sense</span>
+      <h3>Governança do ambiente analítico</h3>
+      <dl>
+        <dt>Contexto</dt><dd>O time de BI cresceu e, com ele, a quantidade de aplicações e de tarefas de carga. Controlar o ambiente manualmente deixou de ser possível.</dd>
+        <dt>O que fiz</dt><dd>Defini as regras de uso e inatividade e validei as entregas de um app que reúne licenças, acessos, aplicações e o histórico de todas as cargas.</dd>
+        <dt>Resultado</dt><dd>Liberar licenças, suspender aplicações sem uso e priorizar a otimização de cargas passaram a ser decisões tomadas com dados, e não com percepção.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="screen qlk"><div class="bar"><i></i><i></i><i></i><span>Governança do Ambiente</span></div><div class="body">
+        <div class="kp"><div><b>38</b><span>licenças sem uso há 90 dias</span></div><div><b>12</b><span>apps para suspender</span></div><div><b>96,8%</b><span>cargas com sucesso</span></div></div>
+        <p class="vt">Carga mais pesada: duração média por mês (min)</p>
+        <svg viewBox="0 0 460 150" role="img" aria-label="Duração média da carga mais pesada, em minutos: subiu de 154 em janeiro de 2025 para 237 em outubro de 2026 e caiu para 89 em dezembro de 2026 após a otimização"><line x1="30" x2="420" y1="128.0" y2="128.0" stroke="#e6e9ef"/><text x="25" y="132.0" text-anchor="end">0</text><line x1="30" x2="420" y1="69.0" y2="69.0" stroke="#e6e9ef"/><text x="25" y="73.0" text-anchor="end">125</text><line x1="30" x2="420" y1="10.0" y2="10.0" stroke="#e6e9ef"/><text x="25" y="14.0" text-anchor="end">250</text><text x="30.0" y="144" text-anchor="middle">jan/25</text><text x="217.2" y="144" text-anchor="middle">jan/26</text><text x="388.8" y="144" text-anchor="middle">dez/26</text><path fill="none" stroke="#257de0" stroke-width="2" d="M30.0,55.3L45.6,53.4L61.2,51.5L76.8,49.2L92.4,44.9L108.0,46.3L123.6,44.5L139.2,42.6L154.8,40.2L170.4,38.8L186.0,35.5L201.6,36.4L217.2,33.6L232.8,32.2L248.4,28.4L264.0,27.9L279.6,26.5L295.2,25.1L310.8,19.4L326.4,18.0L342.0,19.4L357.6,16.1L373.2,87.4L388.8,86.0"/><circle cx="357.6" cy="16.1" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><text class="lb" x="364.1" y="10.1">237 min</text><circle cx="388.8" cy="86.0" r="4" fill="#257de0" stroke="#fff" stroke-width="2"/><text class="lb" x="395.2" y="90.0">89 min</text></svg>
+      </div></div>
+      <p class="illus">Tela ilustrativa com dados fictícios.</p>
+    </div>
+  </div>
+
+  <div class="proj rev">
+    <div class="txt">
+      <span class="tool">Qlik Sense</span>
+      <h3>Qualidade de dados da produção</h3>
+      <dl>
+        <dt>Contexto</dt><dd>Erros na origem, como documento vazio, vigência invertida ou prêmio negativo, distorciam os indicadores de produção.</dd>
+        <dt>O que fiz</dt><dd>Implementei, testei e documentei as regras de qualidade definidas com a gestão, com um painel que aponta cada registro com problema e a regra que ele viola.</dd>
+        <dt>Resultado</dt><dd>Os erros passaram a ser encontrados na entrada e priorizados por severidade, antes de chegarem aos relatórios.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="screen qlk"><div class="bar"><i></i><i></i><i></i><span>Data Quality · Produção</span></div><div class="body">
+        <div class="kp"><div><b>81,9%</b><span>registros válidos</span></div><div><b>96</b><span>ocorrências</span></div><div><b>7</b><span>regras ativas</span></div></div>
+        <p class="vt">Ocorrências por regra</p>
+        <svg viewBox="0 0 460 179" role="img" aria-label="Ocorrências por regra de qualidade; a maior é prêmio menor ou igual a zero, com 23"><text class="lb" x="122" y="14.0" text-anchor="end">Prêmio ≤ 0</text><path fill="#257de0" d="M130,2 h259.1 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-259.1 z"/><text x="399.1" y="14.0">23</text><text class="lb" x="122" y="39.0" text-anchor="end">CNPJ vazio</text><path fill="#257de0" d="M130,27 h190.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-190.5 z"/><text x="330.5" y="39.0">17</text><text class="lb" x="122" y="64.0" text-anchor="end">Duplicidade</text><path fill="#257de0" d="M130,52 h179.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-179.0 z"/><text x="319.0" y="64.0">16</text><text class="lb" x="122" y="89.0" text-anchor="end">Comissão fora da faixa</text><path fill="#257de0" d="M130,77 h133.3 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-133.3 z"/><text x="273.3" y="89.0">12</text><text class="lb" x="122" y="114.0" text-anchor="end">Ramo inválido</text><path fill="#257de0" d="M130,102 h121.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-121.8 z"/><text x="261.8" y="114.0">11</text><text class="lb" x="122" y="139.0" text-anchor="end">Vigência invertida</text><path fill="#257de0" d="M130,127 h121.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-121.8 z"/><text x="261.8" y="139.0">11</text><text class="lb" x="122" y="164.0" text-anchor="end">UF inválida</text><path fill="#257de0" d="M130,152 h64.6 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-64.6 z"/><text x="204.6" y="164.0">6</text></svg>
+      </div></div>
+      <p class="illus">Tela ilustrativa com dados fictícios.</p>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="txt">
+      <span class="tool">Power BI</span>
+      <h3>Painel comercial de seguros</h3>
+      <dl>
+        <dt>Contexto</dt><dd>A diretoria comercial precisa ver, em uma tela, produção, sinistralidade e metas por regional, comparando com o ano anterior.</dd>
+        <dt>O que fiz</dt><dd>Modelo em estrela com apólices, sinistros e metas, medidas DAX de inteligência de tempo e ranking de corretores, versionado em Git.</dd>
+        <dt>Resultado</dt><dd>Quem decide vê onde a produção cresce, quais regionais estão abaixo da meta e quanto falta, sem montar planilhas.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="screen pbi"><div class="bar"><i></i><i></i><i></i><span>Painel Comercial · 2026</span></div><div class="body">
+        <div class="kp four"><div><b>R$ 25,5 mi</b><span>prêmio líquido</span></div><div><b>+14,6%</b><span>vs 2025</span></div><div><b>99,7%</b><span>da meta</span></div><div><b>R$ 9,6 mil</b><span>ticket médio</span></div></div>
+        <div class="g2">
+          <div><p class="vt">Prêmio por mês (R$ mi)</p><svg viewBox="0 0 300 130" role="img" aria-label="Prêmio líquido mensal em 2026, entre R$ 1,8 e R$ 2,6 milhões, com picos em março e outubro"><path fill="#257de0" d="M10.0,110 v-71.2 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v71.2 z"/><text x="18.0" y="124" text-anchor="middle">J</text><path fill="#257de0" d="M34.0,110 v-65.0 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v65.0 z"/><text x="42.0" y="124" text-anchor="middle">F</text><path fill="#257de0" d="M58.0,110 v-86.4 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v86.4 z"/><text x="66.0" y="124" text-anchor="middle">M</text><path fill="#257de0" d="M82.0,110 v-79.2 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v79.2 z"/><text x="90.0" y="124" text-anchor="middle">A</text><path fill="#257de0" d="M106.0,110 v-59.1 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v59.1 z"/><text x="114.0" y="124" text-anchor="middle">M</text><path fill="#257de0" d="M130.0,110 v-62.2 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v62.2 z"/><text x="138.0" y="124" text-anchor="middle">J</text><path fill="#257de0" d="M154.0,110 v-71.2 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v71.2 z"/><text x="162.0" y="124" text-anchor="middle">J</text><path fill="#257de0" d="M178.0,110 v-60.1 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v60.1 z"/><text x="186.0" y="124" text-anchor="middle">A</text><path fill="#257de0" d="M202.0,110 v-59.1 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v59.1 z"/><text x="210.0" y="124" text-anchor="middle">S</text><path fill="#257de0" d="M226.0,110 v-86.1 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v86.1 z"/><text x="234.0" y="124" text-anchor="middle">O</text><path fill="#257de0" d="M250.0,110 v-76.0 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v76.0 z"/><text x="258.0" y="124" text-anchor="middle">N</text><path fill="#257de0" d="M274.0,110 v-59.4 a4,4 0 0 1 4,-4 h8.0 a4,4 0 0 1 4,4 v59.4 z"/><text x="282.0" y="124" text-anchor="middle">D</text></svg></div>
+          <div><p class="vt">Atingimento da meta por regional</p><svg viewBox="0 0 300 120" role="img" aria-label="Atingimento da meta em 2026 por regional: Sul 102,3%, Sudeste 99,4%, Nordeste 98,9%, Centro-Oeste 96,4%"><text class="lb" x="74" y="14.0" text-anchor="end">Sul</text><path fill="#257de0" d="M82,2 h152.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-152.2 z"/><text class="lb" x="298" y="14.0" text-anchor="end">102,3%</text><text class="lb" x="74" y="40.0" text-anchor="end">Sudeste</text><path fill="#257de0" d="M82,28 h147.8 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-147.8 z"/><text class="lb" x="298" y="40.0" text-anchor="end">99,4%</text><text class="lb" x="74" y="66.0" text-anchor="end">Nordeste</text><path fill="#257de0" d="M82,54 h147.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-147.0 z"/><text class="lb" x="298" y="66.0" text-anchor="end">98,9%</text><text class="lb" x="74" y="92.0" text-anchor="end">Centro-Oeste</text><path fill="#257de0" d="M82,80 h143.2 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-143.2 z"/><text class="lb" x="298" y="92.0" text-anchor="end">96,4%</text><line x1="234.7" x2="234.7" y1="0" y2="106" stroke="#0e1726" stroke-dasharray="3 3"/><text x="234.7" y="118" text-anchor="middle">meta 100%</text></svg></div>
+        </div>
+      </div></div>
+      <p class="illus">Projeto demonstrativo com dados fictícios.</p>
+    </div>
+  </div>
+
+  <div class="proj rev">
+    <div class="txt">
+      <span class="tool">Qlik Sense · Extensões</span>
+      <h3>Aplicações com a identidade da empresa</h3>
+      <dl>
+        <dt>Contexto</dt><dd>Painéis com cara de ferramenta genérica têm menos adesão de diretoria e áreas de negócio.</dd>
+        <dt>O que fiz</dt><dd>Desenvolvi extensões para aplicações específicas, com cores, logotipo e componentes visuais da empresa.</dd>
+        <dt>Resultado</dt><dd>Aplicações que parecem produto da própria empresa e seguem o padrão visual que a diretoria já reconhece.</dd>
+      </dl>
+    </div>
+    <div>
+      <div class="screen qlk"><div class="bar"><i></i><i></i><i></i><span>App com extensão personalizada</span></div><div class="body">
+        <div class="brandhead"><i></i>SUA EMPRESA</div>
+        <div class="brandkpi"><div><b>1.248</b><span>clientes ativos</span></div><div><b>92%</b><span>renovação</span></div><div><b>4,7</b><span>satisfação</span></div></div>
+      </div></div>
+      <p class="illus">Tela ilustrativa, marca e números fictícios.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="abordagem" class="tint"><div class="wrap">
   <div class="head">
     <div><span class="eyebrow">Abordagem</span><h2>Como conduzo um projeto</h2></div>
     <p>Um roteiro simples, que torna o resultado previsível e fácil de manter.</p>
@@ -232,20 +364,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<section id="experiencia" class="tint"><div class="wrap">
+<section id="experiencia"><div class="wrap">
   <div class="head">
     <div><span class="eyebrow">Experiência</span><h2>Trajetória construída dentro do negócio</h2></div>
-    <p>Quase uma década no mercado de seguros, do desenvolvimento de painéis à administração de todo o ambiente analítico.</p>
+    <p>Quase uma década de BI no mercado de seguros, do desenvolvimento de painéis à administração de todo o ambiente analítico.</p>
   </div>
   <div class="exp">
     <div class="timeline">
-      <div class="tl"><span class="when">Atual</span><h3>Desenvolvedor de BI Sênior</h3><p>Implemento, testo e documento as soluções de dados da área de Produção e administro o ambiente Qlik Sense e NPrinting: QMC, licenças, segurança, tarefas de carga e atualizações de versão com o fornecedor.</p></div>
+      <div class="tl"><span class="when">Atual</span><h3>Desenvolvedor de BI Sênior</h3><p>Implemento, testo e documento as soluções de dados da área de Produção, desenvolvo extensões com a identidade visual da empresa e administro o ambiente Qlik Sense e NPrinting: QMC, licenças, segurança, tarefas de carga e atualizações de versão com o fornecedor.</p></div>
       <div class="tl"><span class="when">Evolução</span><h3>Progressão para Pleno e Sênior</h3><p>Ampliação do escopo para modelagem, performance de carga e apoio técnico ao time de BI.</p></div>
       <div class="tl"><span class="when">2017</span><h3>Analista de Informação</h3><p>Início com QlikView e Qlik Sense, construindo painéis e cargas para as áreas de negócio.</p></div>
     </div>
     <div class="side">
       <h4>Domínios de negócio</h4><div class="tags"><span>Produção</span><span>Sinistros</span><span>Cadastro</span><span>Licenciamento e custos de BI</span></div>
-      <h4>Tecnologias</h4><div class="tags"><span>Qlik Sense</span><span>QlikView</span><span>Qlik NPrinting</span><span>QMC</span><span>Set Analysis</span><span>Section Access</span><span>SQL</span><span>Power BI</span><span>Modelagem dimensional</span><span>ETL</span></div>
+      <h4>Tecnologias</h4><div class="tags"><span>Qlik Sense</span><span>QlikView</span><span>Qlik NPrinting</span><span>QMC</span><span>Extensões Qlik</span><span>Power BI</span><span>DAX</span><span>Power Query</span><span>SQL</span><span>Modelagem dimensional</span><span>ETL</span></div>
     </div>
   </div>
 </div></section>
@@ -257,6 +389,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
 </div></section>
 
-<footer><div class="wrap"><span>© 2027 David Clauss</span><span>Business Intelligence · Qlik</span></div></footer>
+<footer><div class="wrap"><span>© 2027 David Clauss</span><span>As telas dos projetos são ilustrativas e usam dados fictícios.</span></div></footer>
 </body>
 </html>

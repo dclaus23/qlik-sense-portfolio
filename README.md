@@ -2,7 +2,9 @@
 
 Olá, sou o **David Clauss**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega. Também administro o ambiente Qlik Sense e NPrinting: QMC, licenças e tarefas de recarga, e acompanho as atualizações de versão com o fornecedor.
 
-Este repositório reúne projetos demonstrativos que mostram como eu trabalho. Os padrões vêm do meu dia a dia, mas **todo o código foi reescrito e todos os dados são fictícios**. Não há código, regra de negócio nem dado de nenhum cliente ou empregador.
+Este repositório reúne cinco projetos demonstrativos que mostram como eu trabalho. Os padrões vêm do meu dia a dia, mas **todo o código foi reescrito e todos os dados são fictícios**. Não há código, regra de negócio nem dado de nenhum cliente ou empregador.
+
+**Site do portfólio:** [dclaus23.github.io/qlik-sense-portfolio](https://dclaus23.github.io/qlik-sense-portfolio/)
 
 ## Projetos
 

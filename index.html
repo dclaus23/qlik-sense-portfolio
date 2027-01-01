@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Clauss · Desenvolvedor de BI Sênior | Qlik Sense</title>
+<meta name="description" content="Desenvolvedor de BI Sênior especializado em Qlik Sense: apps, modelagem de dados, ETL, performance de carga, qualidade de dados e governança de ambiente. Disponível para projetos PJ.">
+<meta property="og:title" content="David Clauss · Desenvolvedor de BI Sênior | Qlik Sense">
+<meta property="og:description" content="Apps Qlik confiáveis, rápidos e documentados. Veja as soluções e os cases.">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#ffffff; --bg-alt:#f5f7fa; --ink:#14213d; --ink-2:#4a5568; --line:#e2e8f0;
+  --brand:#1f5fbf; --brand-ink:#ffffff; --accent:#00a37a; --card:#ffffff;
+  --hero-1:#0f2446; --hero-2:#1a3a6b;
+  --series-1:#257de0; --grid:#e6e9ef; --axis:#8a94a6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11151c; --bg-alt:#171c25; --ink:#e8edf5; --ink-2:#a3adbd; --line:#2a3240;
+    --brand:#4d8ef0; --brand-ink:#0b1220; --accent:#22c39a; --card:#1a202b;
+    --hero-1:#0a1730; --hero-2:#142c52;
+    --series-1:#338ced; --grid:#262d3a; --axis:#7b8597;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+a{color:var(--brand)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+nav.top b{font-size:16px}
+nav.top ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px}
+nav.top a{color:var(--ink-2);text-decoration:none}
+nav.top a:hover{color:var(--ink)}
+@media (max-width:720px){nav.top ul{display:none}}
+
+header.hero{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;padding:88px 0 72px}
+.hero .kicker{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.12);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,5vw,54px);line-height:1.1;margin:18px 0 10px}
+.hero .role{font-size:clamp(18px,2.2vw,22px);color:#cfe0ff;margin:0 0 18px}
+.hero p.lead{max-width:680px;font-size:19px;color:#e6eeff;margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:#fff;color:#0f2446}
+.btn.ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:48px}
+.fact{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px 18px}
+.fact b{display:block;font-size:22px}
+.fact span{color:#cfe0ff;font-size:15px}
+
+section{padding:76px 0}
+section.alt{background:var(--bg-alt)}
+h2{font-size:clamp(26px,3.2vw,34px);margin:0 0 8px}
+.sub{color:var(--ink-2);margin:0 0 36px;max-width:720px}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{margin:0 0 8px;font-size:19px}
+.card p{margin:0;color:var(--ink-2);font-size:16px}
+.card .ico{width:38px;height:38px;border-radius:10px;background:color-mix(in srgb,var(--brand) 14%,transparent);display:grid;place-items:center;margin-bottom:14px}
+.card .ico svg{width:20px;height:20px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:22px}
+.case header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.case h3{margin:0;font-size:22px}
+.tag{font-size:13px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.case .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
+@media (max-width:860px){.case .cols{grid-template-columns:1fr}}
+.case dl{margin:0}
+.case dt{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);margin-top:14px}
+.case dt:first-child{margin-top:0}
+.case dd{margin:4px 0 0}
+.case .more{display:inline-block;margin-top:16px;font-weight:600;text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{font-size:13px;background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--ink-2)}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:26px;line-height:1.1}
+.kpi span{font-size:13px;color:var(--ink-2)}
+
+.viz{position:relative}
+.viz .title{font-weight:600;font-size:15px;margin:0 0 2px}
+.viz .note{font-size:13px;color:var(--ink-2);margin:0 0 8px}
+.viz svg{width:100%;height:auto;display:block;overflow:visible}
+.viz text{fill:var(--ink-2);font-size:12px}
+.viz .lbl{fill:var(--ink);font-size:12px}
+.viz .grid line{stroke:var(--grid)}
+.viz .bar{fill:var(--series-1)}
+.viz .bar.dim{opacity:.35}
+.viz .line{fill:none;stroke:var(--series-1);stroke-width:2}
+.viz .dot{fill:var(--series-1);stroke:var(--card);stroke-width:2}
+.viz .cross{stroke:var(--axis);stroke-dasharray:3 3}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .1s;transform:translate(-50%,-115%)}
+details.table{margin-top:8px;font-size:14px}
+details.table summary{cursor:pointer;color:var(--ink-2)}
+details.table table{border-collapse:collapse;margin-top:6px}
+details.table td,details.table th{border-bottom:1px solid var(--line);padding:3px 10px 3px 0;text-align:left}
+
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+ol.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;margin-bottom:10px}
+ol.steps b{display:block;margin-bottom:4px}
+ol.steps span{color:var(--ink-2);font-size:16px}
+
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font-weight:500}
+
+.contact{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border-radius:18px;padding:40px;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#dbe6ff;max-width:620px;margin:0 auto 24px}
+.contact .btns{justify-content:center}
+@media (max-width:480px){.kpi b{font-size:20px}.kpi{padding:9px}.case{padding:18px}}
+footer{padding:28px 0 40px;color:var(--ink-2);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+
+<nav class="top"><div class="wrap">
+  <b>David Clauss</b>
+  <ul>
+    <li><a href="#solucoes">Soluções</a></li>
+    <li><a href="#cases">Cases</a></li>
+    <li><a href="#como-trabalho">Como trabalho</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">Disponível para projetos PJ</span>
+  <h1>David Clauss</h1>
+  <p class="role">Desenvolvedor de BI Sênior · Qlik Sense, QlikView, NPrinting, Power BI e SQL</p>
+  <p class="lead">Transformo dados de negócio em apps Qlik confiáveis, rápidos e documentados, do script de carga ao painel, e mantenho o ambiente organizado enquanto ele cresce.</p>
+  <div class="btns">
+    <a class="btn primary" href="#solucoes">O que eu resolvo</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/david-clauss-0a3880167/" target="_blank" rel="noopener">Falar comigo no LinkedIn</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Qlik desde 2017</b><span>QlikView e Qlik Sense</span></div>
+    <div class="fact"><b>Mercado de seguros</b><span>Produção, sinistros e cadastro</span></div>
+    <div class="fact"><b>Dev + administração</b><span>Apps, QMC, licenças, NPrinting e cargas</span></div>
+  </div>
+</div></header>
+
+<section id="solucoes"><div class="wrap">
+  <h2>Soluções que ofereço</h2>
+  <p class="sub">Atendo desde a construção de um app novo até a sustentação de um ambiente inteiro. Cada entrega sai testada e documentada.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16V11M12 16V8M16 16v-3"/></svg></div>
+      <h3>Apps e painéis em Qlik Sense</h3><p>Painéis que respondem à pergunta da diretoria, com master items, Set Analysis e navegação pensada para quem usa.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+      <h3>Modelagem de dados e ETL</h3><p>Modelo associativo limpo e QVDs em camadas (extração, transformação e apresentação), prontos para reaproveitar entre apps.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+      <h3>Performance de carga</h3><p>Carga incremental, ajuste de script e de janela de execução para recargas mais curtas e estáveis.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div>
+      <h3>Qualidade de dados</h3><p>Motor de regras que mede completude, validade, consistência e unicidade, e aponta cada registro com problema.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 010-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 014 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 010 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></div>
+      <h3>Governança e administração do ambiente</h3><p>QMC, licenças, tarefas de recarga, NPrinting e atualizações de versão com o fornecedor, acompanhados em um app próprio.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+      <h3>Segurança e documentação</h3><p>Section Access por linha e por campo, e documentação padronizada para que qualquer pessoa consiga manter o app.</p></div>
+  </div>
+</div></section>
+
+<section id="cases" class="alt"><div class="wrap">
+  <h2>Cases</h2>
+  <p class="sub">Reconstruções dos padrões que uso no trabalho. O código é meu e está aberto no GitHub; <b>todos os dados são fictícios</b> e não pertencem a nenhum cliente ou empregador.</p>
+
+  <!-- Case 05: Governança -->
+  <article class="case">
+    <header><h3>Governança do ambiente Qlik Sense</h3><span class="tag">Licenças · consumo · cargas</span></header>
+    <div class="cols">
+      <dl>
+        <dt>Problema</dt><dd>O time de BI cresceu e, junto com ele, a quantidade de apps e de tarefas de recarga. Controlar licenças, apps sem uso e tempo de carga na mão deixou de ser viável.</dd>
+        <dt>Solução</dt><dd>Um app que reúne licenças, acessos, apps e histórico de recargas. Regras parametrizadas apontam o que fazer: liberar licença, suspender app, priorizar a otimização de uma carga.</dd>
+        <dt>Meu papel</dt><dd>Defini as regras e validei as entregas, e uso o app no dia a dia para gerenciar o ambiente.</dd>
+        <div class="chips"><span class="chip">Histórico de recargas</span><span class="chip">Regras de inatividade</span><span class="chip">Modelo em árvore</span><span class="chip">Set Analysis</span></div>
+        <a class="more" href="https://github.com/dclaus23/qlik-sense-portfolio/tree/main/05-governanca-ambiente" target="_blank" rel="noopener">Ver o código →</a>
+      </dl>
+      <div>
+        <div class="kpis">
+          <div class="kpi"><b>38</b><span>de 180 licenças sem uso há 90+ dias</span></div>
+          <div class="kpi"><b>12</b><span>apps publicados para suspender</span></div>
+          <div class="kpi"><b>96,8%</b><span>recargas com sucesso em 2026</span></div>
+        </div>
+        <div class="viz" id="viz-carga">
+          <p class="title">Carga pesada otimizada: duração média por mês (min)</p>
+          <p class="note">Dados fictícios. A duração subia com o volume até a otimização em nov/26.</p>
+          <svg viewBox="0 0 480 220" role="img" aria-label="Linha da duração média mensal da carga, de 154 minutos em janeiro de 2025 até 237 em outubro de 2026, caindo para 86 em novembro e 89 em dezembro de 2026"></svg>
+          <div class="tip"></div>
+          <details class="table"><summary>Ver os dados em tabela</summary><table id="tbl-carga"></table></details>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Case 01: Data Quality -->
+  <article class="case">
+    <header><h3>Data Quality sobre uma base de apólices</h3><span class="tag">Qualidade de dados</span></header>
+    <div class="cols">
+      <dl>
+        <dt>Problema</dt><dd>Erros na origem, como CNPJ vazio, vigência invertida e prêmio negativo, distorcem os indicadores e só aparecem quando alguém estranha um número.</dd>
+        <dt>Solução</dt><dd>Um catálogo de regras mantido em arquivo pela área de negócio, uma flag por regra calculada em uma passada e uma tabela de ocorrências que permite cortar os erros por regra, severidade, seguradora ou ramo.</dd>
+        <dt>Resultado na base de exemplo</dt><dd>508 registros avaliados, 92 com algum problema (18,1%) e 96 ocorrências localizadas registro a registro.</dd>
+        <div class="chips"><span class="chip">ApplyMap</span><span class="chip">CrossTable</span><span class="chip">Regras parametrizadas</span><span class="chip">Teste de reconciliação</span></div>
+        <a class="more" href="https://github.com/dclaus23/qlik-sense-portfolio/tree/main/01-data-quality" target="_blank" rel="noopener">Ver o código →</a>
+      </dl>
+      <div class="viz" id="viz-dq">
+        <p class="title">Ocorrências por regra</p>
+        <p class="note">Dados fictícios, 508 apólices.</p>
+        <svg viewBox="0 0 480 250" role="img" aria-label="Barras de ocorrências por regra de qualidade; a maior é prêmio menor ou igual a zero, com 23"></svg>
+        <div class="tip"></div>
+        <details class="table"><summary>Ver os dados em tabela</summary><table id="tbl-dq"></table></details>
+      </div>
+    </div>
+  </article>
+
+  <div class="mini">
+    <article class="case">
+      <header><h3>QVDs em camadas com carga incremental</h3></header>
+      <p>Extração, transformação e apresentação separadas, com insert, update e delete incrementais. Cada recarga lê da fonte só o que mudou: na base de exemplo, 100 linhas em vez de 1.235.</p>
+      <div class="chips"><span class="chip">Exists()</span><span class="chip">Calendário mestre</span></div>
+      <a class="more" href="https://github.com/dclaus23/qlik-sense-portfolio/tree/main/02-arquitetura-qvd-incremental" target="_blank" rel="noopener">Ver o código →</a>
+    </article>
+    <article class="case">
+      <header><h3>Set Analysis para o dia a dia</h3></header>
+      <p>Acumulado do ano, mesmo período do ano anterior, 12 meses móveis, top 10 com "Outros" e comparação de conjuntos com P(). Medidas guardadas em variáveis versionadas no script.</p>
+      <div class="chips"><span class="chip">YTD</span><span class="chip">Master items</span></div>
+      <a class="more" href="https://github.com/dclaus23/qlik-sense-portfolio/tree/main/03-set-analysis" target="_blank" rel="noopener">Ver o código →</a>
+    </article>
+    <article class="case">
+      <header><h3>Section Access por regional</h3></header>
+      <p>Um só app para a empresa inteira, em que cada gerente vê apenas a própria regional e o campo de margem fica oculto para quem não deve vê-lo.</p>
+      <div class="chips"><span class="chip">Redução de dados</span><span class="chip">OMIT</span></div>
+      <a class="more" href="https://github.com/dclaus23/qlik-sense-portfolio/tree/main/04-section-access" target="_blank" rel="noopener">Ver o código →</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="como-trabalho"><div class="wrap">
+  <h2>Como eu trabalho</h2>
+  <p class="sub">O mesmo roteiro em todo projeto, para que o resultado seja previsível e fácil de manter.</p>
+  <ol class="steps">
+    <li><b>Entendo o problema</b><span>Pergunta de negócio, fontes de dados e critério de aceite combinados antes de escrever a primeira linha.</span></li>
+    <li><b>Implemento</b><span>Script em camadas, modelo sem chaves sintéticas e painel com medidas reaproveitáveis.</span></li>
+    <li><b>Testo</b><span>Totais conferidos contra a fonte, casos de borda e tempo de recarga.</span></li>
+    <li><b>Documento</b><span>Fontes, regras, segurança, testes e histórico de mudanças em um <a href="https://github.com/dclaus23/qlik-sense-portfolio/blob/main/docs/modelo-documentacao.md" target="_blank" rel="noopener">modelo padrão</a>.</span></li>
+  </ol>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Tecnologias</h2>
+  <p class="sub">Qlik é o centro; o resto é o que um projeto de BI de verdade pede.</p>
+  <div class="stack">
+    <span>Qlik Sense</span><span>QlikView</span><span>Qlik NPrinting</span><span>QMC</span><span>Set Analysis</span><span>Section Access</span><span>QVD incremental</span><span>SQL</span><span>Power BI</span><span>Modelagem dimensional</span><span>ETL</span>
+  </div>
+</div></section>
+
+<section id="contato"><div class="wrap">
+  <div class="contact">
+    <h2>Vamos conversar sobre o seu projeto?</h2>
+    <p>Desenvolvimento, sustentação, otimização ou organização do seu ambiente Qlik. Atendo como PJ, em alocação ou por projeto.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/david-clauss-0a3880167/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="https://github.com/dclaus23/qlik-sense-portfolio" target="_blank" rel="noopener">Código no GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Todos os cases usam dados fictícios e código reescrito. Nenhum dado, regra ou código de cliente ou empregador é publicado aqui.</div></footer>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+  const fmt=n=>n.toLocaleString('pt-BR');
+
+  function tip(root,x,y,html){const t=root.querySelector('.tip');t.innerHTML=html;t.style.left=x+'px';t.style.top=y+'px';t.style.opacity=1;}
+  function hide(root){root.querySelector('.tip').style.opacity=0;}
+  function table(id,head,rows){const t=document.getElementById(id);t.innerHTML='<tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('');}
+
+  // ---- Line: carga otimizada (single series)
+  const meses=['jan/25','fev/25','mar/25','abr/25','mai/25','jun/25','jul/25','ago/25','set/25','out/25','nov/25','dez/25','jan/26','fev/26','mar/26','abr/26','mai/26','jun/26','jul/26','ago/26','set/26','out/26','nov/26','dez/26'];
+  const dur=[154,158,162,167,176,173,177,181,186,189,196,194,200,203,211,212,215,218,230,233,230,237,86,89];
+  (function(){
+    const root=document.getElementById('viz-carga'), svg=root.querySelector('svg');
+    const W=480,H=220,m={l:36,r:56,t:16,b:28}, iw=W-m.l-m.r, ih=H-m.t-m.b, max=250;
+    const x=i=>m.l+i*(iw/(dur.length-1)), y=v=>m.t+ih-(v/max)*ih;
+    const g=el('g',{class:'grid'},svg);
+    [0,50,100,150,200,250].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v)},g);const t=el('text',{x:m.l-6,y:y(v)+4,'text-anchor':'end'},svg);t.textContent=v;});
+    [0,6,12,18,23].forEach(i=>{const t=el('text',{x:x(i),y:H-8,'text-anchor':'middle'},svg);t.textContent=meses[i];});
+    el('path',{class:'line',d:dur.map((v,i)=>(i?'L':'M')+x(i)+','+y(v)).join('')},svg);
+    [[21,'237 min',-6,-10,'end'],[23,'89 min',8,4,'start']].forEach(([i,l,dx,dy,a])=>{el('circle',{class:'dot',cx:x(i),cy:y(dur[i]),r:4},svg);const t=el('text',{class:'lbl',x:x(i)+dx,y:y(dur[i])+dy,'text-anchor':a},svg);t.textContent=l;});
+    const cross=el('line',{class:'cross',y1:m.t,y2:m.t+ih,opacity:0},svg);
+    const hov=el('circle',{class:'dot',r:5,opacity:0},svg);
+    const hit=el('rect',{x:m.l,y:m.t,width:iw,height:ih,fill:'transparent'},svg);
+    hit.addEventListener('pointermove',ev=>{
+      const b=svg.getBoundingClientRect(), sx=(ev.clientX-b.left)*(W/b.width);
+      const i=Math.max(0,Math.min(dur.length-1,Math.round((sx-m.l)/(iw/(dur.length-1)))));
+      cross.setAttribute('x1',x(i));cross.setAttribute('x2',x(i));cross.setAttribute('opacity',1);
+      hov.setAttribute('cx',x(i));hov.setAttribute('cy',y(dur[i]));hov.setAttribute('opacity',1);
+      tip(root,x(i)*b.width/W+svg.offsetLeft,y(dur[i])*b.height/H+svg.offsetTop,'<b>'+meses[i]+'</b> · '+dur[i]+' min');
+    });
+    hit.addEventListener('pointerleave',()=>{cross.setAttribute('opacity',0);hov.setAttribute('opacity',0);hide(root);});
+    table('tbl-carga',['Mês','Duração média (min)'],meses.map((mm,i)=>[mm,dur[i]]));
+  })();
+
+  // ---- Bars: DQ por regra (single series, sorted)
+  const dq=[['Prêmio ≤ 0',23],['CNPJ vazio',17],['Apólice duplicada',16],['Comissão fora de 0–30%',12],['Ramo fora do domínio',11],['Vigência invertida',11],['UF inválida',6]];
+  (function(){
+    const root=document.getElementById('viz-dq'), svg=root.querySelector('svg');
+    const W=480,H=250,m={l:160,r:36,t:6,b:6}, iw=W-m.l-m.r, bh=22, gap=11, max=25;
+    dq.forEach(([k,v],i)=>{
+      const yy=m.t+i*(bh+gap), w=Math.max(2,v/max*iw);
+      const t=el('text',{x:m.l-10,y:yy+bh/2+4,'text-anchor':'end',class:'lbl'},svg);t.textContent=k;
+      const r=el('path',{class:'bar',d:`M${m.l},${yy} h${w-4} a4,4 0 0 1 4,4 v${bh-8} a4,4 0 0 1 -4,4 h-${w-4} z`},svg);
+      const vt=el('text',{x:m.l+w+6,y:yy+bh/2+4},svg);vt.textContent=v;
+      const hit=el('rect',{x:0,y:yy-gap/2,width:W,height:bh+gap,fill:'transparent'},svg);
+      hit.addEventListener('pointerenter',()=>{svg.querySelectorAll('.bar').forEach(b=>b.classList.toggle('dim',b!==r));const b=svg.getBoundingClientRect();tip(root,(m.l+w/2)*b.width/W+svg.offsetLeft,yy*b.height/H+svg.offsetTop,'<b>'+k+'</b> · '+v+' ocorrências ('+fmt(+(v/508*100).toFixed(1))+'% da base)');});
+      hit.addEventListener('pointerleave',()=>{svg.querySelectorAll('.bar').forEach(b=>b.classList.remove('dim'));hide(root);});
+    });
+    table('tbl-dq',['Regra','Ocorrências'],dq);
+  })();
+})();
+</script>
+</body>
+</html>

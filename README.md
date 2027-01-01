@@ -1,6 +1,6 @@
 # Portfólio Qlik Sense | BI
 
-Olá, sou o **David**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega.
+Olá, sou o **David Clauss**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega.
 
 Este repositório reúne projetos demonstrativos que mostram como eu trabalho. Os padrões vêm do meu dia a dia, mas **todo o código foi reescrito e todos os dados são fictícios**. Não há código, regra de negócio nem dado de nenhum cliente ou empregador.
 
@@ -30,6 +30,5 @@ Cada pasta tem um `script.qvs` e os dados fictícios em `dados/`. No Qlik Sense 
 
 ## Contato
 
-- LinkedIn: [adicionar link]
-- E-mail: [adicionar e-mail profissional]
+- LinkedIn: [linkedin.com/in/david-clauss-0a3880167](https://www.linkedin.com/in/david-clauss-0a3880167/)
 - Disponível para projetos PJ de desenvolvimento, sustentação e migração em Qlik Sense.

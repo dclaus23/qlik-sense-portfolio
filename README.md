@@ -1,6 +1,6 @@
 # Portfólio Qlik Sense | BI
 
-Olá, sou o **David Clauss**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega.
+Olá, sou o **David Clauss**, Analista Sênior de BI especializado em **Qlik Sense**. Hoje trabalho no fluxo de dados de Produção de uma corretora de seguros. Implemento em Qlik Sense as regras e os protótipos definidos com a gestão, do script de carga ao dashboard, e testo e documento cada entrega. Também administro o ambiente Qlik Sense e NPrinting: QMC, licenças e tarefas de recarga, e acompanho as atualizações de versão com o fornecedor.
 
 Este repositório reúne projetos demonstrativos que mostram como eu trabalho. Os padrões vêm do meu dia a dia, mas **todo o código foi reescrito e todos os dados são fictícios**. Não há código, regra de negócio nem dado de nenhum cliente ou empregador.
 
@@ -12,6 +12,7 @@ Este repositório reúne projetos demonstrativos que mostram como eu trabalho. O
 | 02 | [Arquitetura de QVDs com carga incremental](02-arquitetura-qvd-incremental/) | Camadas extração, transformação e apresentação, com carga incremental por data de alteração | QVD em camadas, insert/update/delete incremental, `Exists()`, variáveis de controle |
 | 03 | [Set Analysis: receitas prontas](03-set-analysis/) | Expressões que mais aparecem em painéis de negócio | YTD, comparação de períodos, ignorar seleções, `P()`/`E()`, master items |
 | 04 | [Section Access](04-section-access/) | Segurança por linha para que cada regional veja só os próprios dados | `Section Access`, redução de dados, `OMIT` |
+| 05 | [Governança do ambiente Qlik Sense](05-governanca-ambiente/) | Licenças, consumo, apps e cargas em um só app, para gerenciar um ambiente que cresceu junto com o time de BI | Regras de inatividade parametrizadas, histórico de recargas, taxa de sucesso, licenças a liberar, apps a suspender |
 
 ## Como eu trabalho
 

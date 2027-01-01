@@ -1,0 +1,109 @@
+///$tab Main
+// =============================================================================
+// 05 - App de governança do ambiente Qlik Sense
+// Acompanha licenças, consumo, apps e cargas para gerenciar um ambiente que
+// cresce junto com o time de BI. Dados 100% fictícios.
+// Em produção, as fontes seriam o QRS API / logs do Qlik Sense; aqui são CSVs.
+// =============================================================================
+SET DecimalSep='.';
+SET DateFormat='DD/MM/YYYY';
+SET TimestampFormat='DD/MM/YYYY hh:mm:ss';
+
+LET vPasta     = 'lib://Portfolio/dados/';
+LET vDataRef   = Num(MakeDate(2026,12,31));   // data de referência da análise
+LET vDiasSemUso = 90;                          // regra de inatividade
+
+///$tab Apps
+Apps:
+LOAD
+    id_app,
+    nome_app                          AS [App],
+    stream                            AS [Stream],
+    Date#(data_criacao,'YYYY-MM-DD')  AS [Data Criação App],
+    situacao                          AS [Situação App]
+FROM [$(vPasta)apps.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+///$tab Tarefas
+Tarefas:
+LOAD
+    id_tarefa,
+    id_app,
+    frequencia   AS [Frequência],
+    ativa        AS [Tarefa Ativa]
+FROM [$(vPasta)tarefas.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+///$tab Recargas
+Recargas:
+LOAD
+    id_execucao,
+    id_tarefa,
+    Timestamp(Timestamp#(inicio,'YYYY-MM-DD hh:mm:ss'))       AS [Início Recarga],
+    Date(Floor(Timestamp#(inicio,'YYYY-MM-DD hh:mm:ss')))     AS [Data Recarga],
+    Date(MonthStart(Timestamp#(inicio,'YYYY-MM-DD hh:mm:ss')),'MMM/YY') AS [Mês Recarga],
+    Year(Timestamp#(inicio,'YYYY-MM-DD hh:mm:ss'))            AS [Ano Recarga],
+    duracao_min                                               AS [Duração (min)],
+    status                                                    AS [Status Recarga],
+    If(status = 'Sucesso', 1, 0)                              AS [Flag Sucesso],
+    If(status = 'Falha',   1, 0)                              AS [Flag Falha]
+FROM [$(vPasta)historico_recargas.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+///$tab Licencas
+Usuarios:
+LOAD
+    id_usuario,
+    area          AS [Área],
+    tipo_licenca  AS [Tipo Licença]
+FROM [$(vPasta)usuarios_licencas.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+// Acessos liga usuário e app: Usuarios - Acessos - Apps - Tarefas - Recargas
+// (modelo em árvore, sem chave sintética nem referência circular).
+Acessos:
+LOAD
+    id_usuario,
+    id_app,
+    Date#(data_acesso,'YYYY-MM-DD')     AS [Data Acesso]
+FROM [$(vPasta)acessos.csv] (txt, utf8, embedded labels, delimiter is ';');
+
+///$tab Regras
+// ---- Regra 1: licença sem uso há mais de vDiasSemUso dias -> candidata a liberar
+UltimoAcessoUsuario:
+LOAD id_usuario, Max([Data Acesso]) AS _ult
+RESIDENT Acessos GROUP BY id_usuario;
+
+Left Join (Usuarios)
+LOAD id_usuario, Date(_ult) AS [Último Acesso Usuário] RESIDENT UltimoAcessoUsuario;
+DROP TABLE UltimoAcessoUsuario;
+
+Usuarios_Final:
+NoConcatenate
+LOAD *,
+     If(IsNull([Último Acesso Usuário])
+        or $(vDataRef) - [Último Acesso Usuário] > $(vDiasSemUso),
+        'Liberar licença', 'Manter')     AS [Ação Licença]
+RESIDENT Usuarios;
+DROP TABLE Usuarios;
+RENAME TABLE Usuarios_Final TO Usuarios;
+
+// ---- Regra 2: app publicado sem acesso há mais de vDiasSemUso dias -> suspender
+UltimoAcessoApp:
+LOAD id_app, Max([Data Acesso]) AS _ult
+RESIDENT Acessos GROUP BY id_app;
+
+Left Join (Apps)
+LOAD id_app, Date(_ult) AS [Último Acesso App] RESIDENT UltimoAcessoApp;
+DROP TABLE UltimoAcessoApp;
+
+Apps_Final:
+NoConcatenate
+LOAD *,
+     If([Situação App] = 'Publicado'
+        and (IsNull([Último Acesso App]) or $(vDataRef) - [Último Acesso App] > $(vDiasSemUso)),
+        'Suspender', 'Manter')           AS [Ação App]
+RESIDENT Apps;
+DROP TABLE Apps;
+RENAME TABLE Apps_Final TO Apps;
+
+///$tab Testes
+LET vExec = NoOfRows('Recargas');
+LET vApps = NoOfRows('Apps');
+TRACE [GOV] Apps: $(vApps) | Execuções de recarga: $(vExec);

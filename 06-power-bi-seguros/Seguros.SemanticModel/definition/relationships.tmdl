@@ -1,0 +1,32 @@
+relationship r01
+	fromColumn: Apolices.data_emissao
+	toColumn: Calendario.Data
+
+relationship r02
+	fromColumn: Apolices.id_corretor
+	toColumn: Corretor.id_corretor
+
+relationship r03
+	fromColumn: Apolices.id_ramo
+	toColumn: Ramo.id_ramo
+
+relationship r04
+	fromColumn: Apolices.id_seguradora
+	toColumn: Seguradora.id_seguradora
+
+relationship r05
+	fromColumn: Sinistros.id_apolice
+	toColumn: Apolices.id_apolice
+
+relationship r06
+	fromColumn: Corretor.Regional
+	toColumn: Regional.Regional
+
+relationship r07
+	fromColumn: Metas.mes
+	toColumn: Calendario.Data
+
+relationship r08
+	fromColumn: Metas.regional
+	toColumn: Regional.Regional
+

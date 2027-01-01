@@ -1,0 +1,59 @@
+table Calendario
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: [Data]
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: [Ano]
+
+	column 'Nº Mês'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Nº Mês]
+
+	column 'Mês'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Mês]
+		sortByColumn: 'Nº Mês'
+
+	column 'Ano-Mês'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Ano-Mês]
+		sortByColumn: 'Ordem Ano-Mês'
+
+	column 'Ordem Ano-Mês'
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Ordem Ano-Mês]
+
+	column Trimestre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Trimestre]
+
+	partition Calendario = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    SELECTCOLUMNS(CALENDAR(DATE(2025, 1, 1), DATE(2026, 12, 31)), "Data", [Data]),
+				    "Ano", YEAR([Data]),
+				    "Nº Mês", MONTH([Data]),
+				    "Mês", FORMAT([Data], "mmm"),
+				    "Ano-Mês", FORMAT([Data], "mmm/yy"),
+				    "Ordem Ano-Mês", YEAR([Data]) * 100 + MONTH([Data]),
+				    "Trimestre", "T" & QUARTER([Data])
+				)

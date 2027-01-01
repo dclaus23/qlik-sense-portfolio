@@ -1,0 +1,127 @@
+table Apolices
+
+	measure 'Prêmio Líquido' = CALCULATE(SUM(Apolices[premio_liquido]), Apolices[status] = "Emitida")
+		formatString: R$ #,0
+		displayFolder: Produção
+
+	measure 'Comissão' = CALCULATE(SUM(Apolices[comissao]), Apolices[status] = "Emitida")
+		formatString: R$ #,0
+		displayFolder: Produção
+
+	measure 'Apólices Emitidas' = CALCULATE(COUNTROWS(Apolices), Apolices[status] = "Emitida")
+		formatString: #,0
+		displayFolder: Produção
+
+	measure 'Ticket Médio' = DIVIDE([Prêmio Líquido], [Apólices Emitidas])
+		formatString: R$ #,0
+		displayFolder: Produção
+
+	measure '% Comissão' = DIVIDE([Comissão], [Prêmio Líquido])
+		formatString: 0.0%
+		displayFolder: Produção
+
+	measure 'Taxa de Cancelamento' = DIVIDE(CALCULATE(COUNTROWS(Apolices), Apolices[status] = "Cancelada"), COUNTROWS(Apolices))
+		formatString: 0.0%
+		displayFolder: Produção
+
+	measure 'Prêmio YTD' = TOTALYTD([Prêmio Líquido], Calendario[Data])
+		formatString: R$ #,0
+		displayFolder: Tempo
+
+	measure 'Prêmio Ano Anterior' = CALCULATE([Prêmio Líquido], SAMEPERIODLASTYEAR(Calendario[Data]))
+		formatString: R$ #,0
+		displayFolder: Tempo
+
+	measure 'Prêmio YTD Ano Anterior' = CALCULATE([Prêmio YTD], SAMEPERIODLASTYEAR(Calendario[Data]))
+		formatString: R$ #,0
+		displayFolder: Tempo
+
+	measure 'Var % vs Ano Anterior' = DIVIDE([Prêmio Líquido] - [Prêmio Ano Anterior], [Prêmio Ano Anterior])
+		formatString: 0.0%
+		displayFolder: Tempo
+
+	measure 'Prêmio 12 Meses' = CALCULATE([Prêmio Líquido], DATESINPERIOD(Calendario[Data], MAX(Calendario[Data]), -12, MONTH))
+		formatString: R$ #,0
+		displayFolder: Tempo
+
+	measure 'Sinistros Pagos' = SUM(Sinistros[valor_pago])
+		formatString: R$ #,0
+		displayFolder: Sinistros
+
+	measure Sinistralidade = DIVIDE([Sinistros Pagos], [Prêmio Líquido])
+		formatString: 0.0%
+		displayFolder: Sinistros
+
+	measure Meta = SUM(Metas[meta_premio])
+		formatString: R$ #,0
+		displayFolder: Metas
+
+	measure '% Atingimento da Meta' = DIVIDE([Prêmio Líquido], [Meta])
+		formatString: 0.0%
+		displayFolder: Metas
+
+	measure 'Gap para a Meta' = [Meta] - [Prêmio Líquido]
+		formatString: R$ #,0
+		displayFolder: Metas
+
+	measure 'Ranking Corretor' = IF(HASONEVALUE(Corretor[Corretor]), RANKX(ALLSELECTED(Corretor[Corretor]), [Prêmio Líquido]))
+		formatString: #,0
+		displayFolder: Produção
+
+	column id_apolice
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_apolice
+
+	column data_emissao
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: data_emissao
+
+	column id_corretor
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_corretor
+
+	column id_ramo
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_ramo
+
+	column id_seguradora
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_seguradora
+
+	column premio_liquido
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: premio_liquido
+
+	column comissao
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: comissao
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	partition Apolices = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "fato_apolices.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_apolice", type text}, {"data_emissao", type date}, {"id_corretor", type text}, {"id_ramo", type text}, {"id_seguradora", type text}, {"premio_liquido", type number}, {"comissao", type number}, {"status", type text}}, "en-US")
+				in
+				    Tipos

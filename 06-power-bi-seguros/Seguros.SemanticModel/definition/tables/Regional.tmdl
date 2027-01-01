@@ -1,0 +1,16 @@
+table Regional
+
+	column Regional
+		dataType: string
+		summarizeBy: none
+		sourceColumn: regional
+
+	partition Regional = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "dim_regional.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"regional", type text}}, "en-US")
+				in
+				    Tipos

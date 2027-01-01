@@ -1,0 +1,38 @@
+table Corretor
+
+	column id_corretor
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_corretor
+
+	column Corretor
+		dataType: string
+		summarizeBy: none
+		sourceColumn: corretor
+
+	column UF
+		dataType: string
+		summarizeBy: none
+		sourceColumn: uf
+
+	column Regional
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: regional
+
+	column Segmento
+		dataType: string
+		summarizeBy: none
+		sourceColumn: segmento
+
+	partition Corretor = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "dim_corretor.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_corretor", type text}, {"corretor", type text}, {"uf", type text}, {"regional", type text}, {"segmento", type text}}, "en-US")
+				in
+				    Tipos

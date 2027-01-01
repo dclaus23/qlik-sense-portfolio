@@ -1,0 +1,35 @@
+table Sinistros
+
+	column id_sinistro
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_sinistro
+
+	column id_apolice
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_apolice
+
+	column data_pagamento
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: data_pagamento
+
+	column valor_pago
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: valor_pago
+
+	partition Sinistros = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "fato_sinistros.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_sinistro", type text}, {"id_apolice", type text}, {"data_pagamento", type date}, {"valor_pago", type number}}, "en-US")
+				in
+				    Tipos

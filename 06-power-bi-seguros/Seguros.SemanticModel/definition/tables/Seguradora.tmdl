@@ -1,0 +1,22 @@
+table Seguradora
+
+	column id_seguradora
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: id_seguradora
+
+	column Seguradora
+		dataType: string
+		summarizeBy: none
+		sourceColumn: seguradora
+
+	partition Seguradora = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(File.Contents(PastaDados & "dim_seguradora.csv"), [Delimiter=";", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Cabecalho = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),
+				    Tipos = Table.TransformColumnTypes(Cabecalho, {{"id_seguradora", type text}, {"seguradora", type text}}, "en-US")
+				in
+				    Tipos

@@ -1,0 +1,14 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: pt-BR
+
+ref table Apolices
+ref table Sinistros
+ref table Metas
+ref table Calendario
+ref table Corretor
+ref table Regional
+ref table Ramo
+ref table Seguradora
